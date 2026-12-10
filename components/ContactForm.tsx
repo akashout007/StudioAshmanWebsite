@@ -1,17 +1,17 @@
 'use client'
 import Link from 'next/link'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { EMAIL, SERVICES } from '@/lib/site'
+import { EMAIL, FOUND_VIA, SERVICES } from '@/lib/site'
 
 type Status = 'idle' | 'submitting' | 'success' | 'error'
 type Fields = {
   name: string; email: string; phone: string; company: string
-  city: string; service: string; timeline: string; message: string; website: string
+  city: string; service: string; timeline: string; message: string; foundVia: string; website: string
 }
 type FieldKey = keyof Fields
 
 const EMPTY: Fields = {
-  name: '', email: '', phone: '', company: '', city: '', service: '', timeline: '', message: '', website: '',
+  name: '', email: '', phone: '', company: '', city: '', service: '', timeline: '', message: '', foundVia: '', website: '',
 }
 
 const REQUIRED: FieldKey[] = ['name', 'email', 'phone', 'service', 'message']
@@ -164,6 +164,14 @@ export default function ContactForm() {
         <label htmlFor="cf-message">Tell us about your project *</label>
         <textarea {...fieldProps('message')} />
         {err('message')}
+      </div>
+
+      <div className="form-group form-group-inline">
+        <label htmlFor="cf-foundVia">How did you find us?</label>
+        <select {...fieldProps('foundVia')}>
+          <option value="">Select one (optional)</option>
+          {FOUND_VIA.map((o) => <option key={o}>{o}</option>)}
+        </select>
       </div>
 
       <div className="form-hp" aria-hidden="true">

@@ -2,12 +2,14 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import {
-  PROJECTS, STATUS_LABEL, filled, getAdjacentProjects, getProject,
+  PROJECTS, STATUS_LABEL, filled, getAdjacentProjects, getProject, projectTitle,
   type Project, type ProjectImage, type StorySection,
 } from '@/data/projects'
-import { CTA, EXTERNAL, LINKS, SITE, serviceBySlug, type ServiceSlug } from '@/lib/site'
+import { CTA, EXTERNAL, LINKS, serviceBySlug, type ServiceSlug } from '@/lib/site'
 import ProjectHero from '@/components/project/ProjectHero'
-import { pageMeta } from '@/lib/seo'
+import { pageMeta, withBrand } from '@/lib/seo'
+import JsonLd from '@/components/JsonLd'
+import { breadcrumbLd } from '@/lib/schema'
 import ProjectGallery from '@/components/project/ProjectGallery'
 import ProjectPageNav from '@/components/project/ProjectPageNav'
 
@@ -19,7 +21,6 @@ export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }))
 }
 
-const primaryService = (p: Project) => serviceBySlug(p.services[0])?.name ?? SITE.positioning
 const hookOf = (p: Project) => [p.hook, p.tagline].find(filled)
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -27,11 +28,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getProject(slug)
   if (!project) return {}
 
-  const lead = hookOf(project) ?? `${project.title}, ${primaryService(project).toLowerCase()}`
-  const where = filled(project.location) ? `, ${project.location}` : ''
   return pageMeta({
-    title: `${project.title}: ${primaryService(project)} | ${SITE.name}`,
-    description: `${lead}${where}. A brand story by ${SITE.name}.`,
+    title: withBrand(projectTitle(project)),
+    description: project.seoDescription,
     path: `/work/${project.slug}`,
     image: `/og/${project.slug}.jpg`,
     imageAlt: project.hero.alt,
@@ -89,6 +88,10 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <div className="proj-detail proj-entrance">
+      <JsonLd nodes={[breadcrumbLd([
+        { name: 'Brand stories', path: '/work' },
+        { name: project.title, path: `/work/${project.slug}` },
+      ])]} />
       <header className="proj-detail-header ash-wrap">
         <div role="navigation" aria-label="Breadcrumb" className="breadcrumb">
           <Link href="/work" className="breadcrumb-link">Brand stories</Link>

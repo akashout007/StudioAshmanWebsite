@@ -11,15 +11,15 @@ import { SECTORS, SERVICES, type SectorSlug, type ServiceSlug } from '@/lib/site
 // Hero art and caption for the carousel, in display order. Projects without an entry follow,
 // using their own hero image and one-liner. Focal points live on the project (`focal`).
 const ART = [
-  { slug: 'bollywood-kabab', alt: 'Bollywood Kabab facade signage at dusk, Greater Noida', line: 'Cinema-inspired identity and facade signage for a kebab restaurant in Greater Noida.', src: '/projects/bollywood-kabab/bollywood-kabab-hero.jpg' },
-  { slug: 'central-square', alt: 'Aerial view of the Central Square commercial complex, North Delhi', line: 'A cube-based signage and wayfinding system for three plazas in North Delhi.', src: '/projects/central-square/central-square-hero.jpg' },
-  { slug: 'kaamya-greens', alt: 'Aerial render of the Kaamya Greens residential towers, Greater Noida', line: 'A brass-and-grey signage system for a residential development in Greater Noida.', src: '/projects/kaamya-greens/kaamya-hero.jpg' },
-  { slug: 'mall-of-expressway', alt: 'Render of the Mall of Expressway building, Greater Noida', line: 'One brass-and-grey sign system for a retail mall and studio apartments in Greater Noida.', src: '/projects/mall-of-expressway/mall-banner.jpg' },
-  { slug: 'artnest-studio', alt: 'ArtNest Studio wordmark surrounded by its bird mascot', line: 'A mascot-led brand identity for a community art studio in Faridabad.', src: '/projects/artnest/artnest-cover.jpg' },
-  { slug: 'regency-hospital', alt: 'Night elevation of Regency Kanpur Hospital with its illuminated sign and emergency signage', line: 'A bilingual signage and wayfinding concept for a hospital campus in Kanpur.', src: '/projects/regency/regency-hero.jpg' },
-  { slug: 'swetafilms', alt: 'Sweta Films wordmark over a black and white studio photograph', line: 'A bold red identity for a photography and visual storytelling practice in Dubai.', src: '/projects/swetafilms/swetafilms-cover.jpg' },
-  { slug: 'intiva', alt: 'Intiva foaming wash bottle among botanicals', line: 'Brand identity, label and carton for a foaming intimate wash.', src: '/projects/intiva/intiva-cover.jpg' },
-  { slug: 'delhigrapher', alt: 'Delhigrapher wordmark beside a black and white wedding photograph', line: 'A handwritten identity for a wedding photography practice in New Delhi.', src: '/delhigrapher/delhigrapher-cover.jpg' },
+  { slug: 'bollywood-kabab', alt: 'Bollywood Kabab facade signage at dusk, Greater Noida', line: 'Cinema-inspired identity and facade signage for a kebab restaurant in Greater Noida.', src: '/projects/bollywood-kabab/bollywood-kabab-restaurant-facade-signage-dusk-greater-noida.jpg' },
+  { slug: 'central-square', alt: 'Aerial view of the Central Square commercial complex, North Delhi', line: 'A cube-based signage and wayfinding system for three plazas in North Delhi.', src: '/projects/central-square/central-square-commercial-complex-aerial-north-delhi.jpg' },
+  { slug: 'kaamya-greens', alt: 'Aerial render of the Kaamya Greens residential towers, Greater Noida', line: 'A brass-and-grey signage system for a residential development in Greater Noida.', src: '/projects/kaamya-greens/kaamya-greens-residential-towers-aerial-greater-noida.jpg' },
+  { slug: 'mall-of-expressway', alt: 'Render of the Mall of Expressway building, Greater Noida', line: 'One brass-and-grey sign system for a retail mall and studio apartments in Greater Noida.', src: '/projects/mall-of-expressway/mall-of-expressway-mall-building-render-greater-noida.jpg' },
+  { slug: 'artnest-studio', alt: 'ArtNest Studio wordmark surrounded by its bird mascot', line: 'A mascot-led brand identity for a community art studio in Faridabad.', src: '/projects/artnest-studio/artnest-studio-brand-identity-cover-faridabad.jpg' },
+  { slug: 'regency-hospital', alt: 'Night elevation of Regency Kanpur Hospital with its illuminated sign and emergency signage', line: 'A bilingual signage and wayfinding concept for a hospital campus in Kanpur.', src: '/projects/regency-kanpur-hospital/regency-kanpur-hospital-wayfinding-concept-night-elevation-kanpur.jpg' },
+  { slug: 'swetafilms', alt: 'Sweta Films wordmark over a black and white studio photograph', line: 'A bold red identity for a photography and visual storytelling practice in Dubai.', src: '/projects/sweta-films/sweta-films-brand-identity-cover-dubai.jpg' },
+  { slug: 'intiva', alt: 'Intiva foaming wash bottle among botanicals', line: 'Brand identity, label and carton for a foaming intimate wash.', src: '/projects/intiva/intiva-packaging-cover.jpg' },
+  { slug: 'delhigrapher', alt: 'Delhigrapher wordmark beside a black and white wedding photograph', line: 'A handwritten identity for a wedding photography practice in New Delhi.', src: '/projects/delhigrapher/delhigrapher-brand-identity-cover-new-delhi.jpg' },
 ]
 
 type Slide = {

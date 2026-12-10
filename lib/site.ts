@@ -9,22 +9,35 @@ export const SITE = {
     'We build brands from scratch: the identity, the story, and every place it lives, on screen, in print and in space. New Delhi · Dubai.',
   summary:
     'We build brand identities from scratch, along with their digital and spatial branding collateral, and we build the story each brand tells.',
-  metaTitle: 'Ashman Studio | Wayfinding & Spatial Branding Agency, New Delhi & Dubai',
   metaDescription:
     'Ashman Studio is a spatial branding studio in New Delhi and Dubai. We build brand identities from scratch, with wayfinding, signage, spatial and digital branding.',
 } as const
 
+/** Name, address, phone: one exact string, matching the Google Business Profile. */
+export const NAP_PARTS = {
+  name: 'Ashman Studio',
+  address: 'Market No. 4, Chittaranjan Park, New Delhi 110019, India',
+  phone: '+91 83830 27996',
+  tel: 'tel:+918383027996',
+} as const
+export const NAP = `${NAP_PARTS.name}, ${NAP_PARTS.address} · ${NAP_PARTS.phone}`
+
+/** Where the studio works, for areaServed in structured data and the Delhi NCR page. */
+export const NCR_CITIES = ['Delhi', 'Gurugram', 'Noida', 'Greater Noida', 'Faridabad', 'Ghaziabad'] as const
+export const AREA_SERVED = [...NCR_CITIES, 'Uttar Pradesh', 'Punjab', 'Haryana', 'Chandigarh', 'Rajasthan', 'Dubai'] as const
+
 export type ServiceSlug = 'brand-identity' | 'wayfinding-signage' | 'spatial-branding' | 'digital-collateral'
 
 // `short` labels project cards; `chip` is the one-word label in the hero sentence; `line` is the
-// single sentence shown wherever services are listed.
-export const SERVICES: { slug: ServiceSlug; name: string; short: string; chip: string; line: string }[] = [
+// single sentence shown wherever services are listed; `page` is the service page.
+export const SERVICES: { slug: ServiceSlug; name: string; short: string; chip: string; line: string; page: string }[] = [
   {
     slug: 'brand-identity',
     name: 'Brand Identity & Storytelling',
     short: 'Brand Identity',
     chip: 'Identity',
     line: 'The brand, and the story it tells.',
+    page: '/services/brand-identity',
   },
   {
     slug: 'wayfinding-signage',
@@ -32,6 +45,7 @@ export const SERVICES: { slug: ServiceSlug; name: string; short: string; chip: s
     short: 'Wayfinding',
     chip: 'Wayfinding',
     line: 'Helping people find their way.',
+    page: '/services/wayfinding-signage',
   },
   {
     slug: 'spatial-branding',
@@ -39,6 +53,7 @@ export const SERVICES: { slug: ServiceSlug; name: string; short: string; chip: s
     short: 'Spatial',
     chip: 'Spaces',
     line: 'The brand, built into the space.',
+    page: '/services/spatial-branding',
   },
   {
     slug: 'digital-collateral',
@@ -46,6 +61,7 @@ export const SERVICES: { slug: ServiceSlug; name: string; short: string; chip: s
     short: 'Digital & Collateral',
     chip: 'Collateral',
     line: 'Everything the brand puts out.',
+    page: '/services/digital-brand-collateral',
   },
 ]
 
@@ -53,12 +69,13 @@ export const serviceBySlug = (slug: string) => SERVICES.find((s) => s.slug === s
 
 export type SectorSlug = 'hospitals' | 'real-estate' | 'malls-mixed-use' | 'restaurants-cafes' | 'lifestyle-brands'
 
-// `chip` is the short word in the homepage sentence; menus show the full `name`.
-export const SECTORS: { slug: SectorSlug; name: string; chip: string }[] = [
-  { slug: 'hospitals', name: 'Hospitals', chip: 'Hospitals' },
-  { slug: 'real-estate', name: 'Real estate', chip: 'Real estate' },
-  { slug: 'malls-mixed-use', name: 'Malls & mixed-use', chip: 'Malls' },
-  { slug: 'restaurants-cafes', name: 'Restaurants & cafés', chip: 'Restaurants' },
+// `chip` is the short word in the homepage sentence; menus show the full `name`; `page` is the
+// sector page, where there is one.
+export const SECTORS: { slug: SectorSlug; name: string; chip: string; page?: string }[] = [
+  { slug: 'hospitals', name: 'Hospitals', chip: 'Hospitals', page: '/sectors/hospitals' },
+  { slug: 'real-estate', name: 'Real estate', chip: 'Real estate', page: '/sectors/real-estate' },
+  { slug: 'malls-mixed-use', name: 'Malls & mixed-use', chip: 'Malls', page: '/sectors/malls-mixed-use' },
+  { slug: 'restaurants-cafes', name: 'Restaurants & cafés', chip: 'Restaurants', page: '/sectors/restaurants' },
   { slug: 'lifestyle-brands', name: 'Lifestyle brands', chip: 'Lifestyle' },
 ]
 
@@ -69,6 +86,9 @@ export const CTA = {
   whatsapp: 'Chat on WhatsApp',
   reply: 'We reply within two working days.',
 } as const
+
+/** Contact form "How did you find us?" options; the API accepts only these. */
+export const FOUND_VIA = ['Google search', 'Google Maps', 'Instagram', 'LinkedIn', 'Referral', 'Article/publication', 'Other'] as const
 
 export const EMAIL = {
   work: 'work@studioashman.com',

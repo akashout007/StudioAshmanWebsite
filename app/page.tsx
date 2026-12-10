@@ -1,8 +1,8 @@
 import HomePage from '@/components/pages/HomePage'
-import { SITE } from '@/lib/site'
+import { PAGES } from '@/content/pages'
 import { pageMeta } from '@/lib/seo'
 
-export const metadata = pageMeta({ title: SITE.metaTitle, description: SITE.metaDescription, path: '/' })
+export const metadata = pageMeta(PAGES.home)
 
 export default function Page() {
   return <HomePage />

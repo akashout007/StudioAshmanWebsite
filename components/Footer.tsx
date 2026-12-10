@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { EMAIL, EXTERNAL, LINKS, SERVICES, SITE, STUDIOS } from '@/lib/site'
+import { EMAIL, EXTERNAL, LINKS, NAP_PARTS, SERVICES, SITE, STUDIOS } from '@/lib/site'
 
 export default function Footer() {
   return (
@@ -50,12 +50,16 @@ export default function Footer() {
 
       <div className="footer-bottom">
         <p className="footer-locations">
-          {STUDIOS.map((s, i) => (
-            <span key={s.key}>
-              {i > 0 && <span className="footer-locations-sep" aria-hidden="true"> · </span>}
-              <a href={s.mapsUrl} {...EXTERNAL}>{s.city}<span className="sr-only"> (opens in Google Maps)</span></a> · {s.shortAddress}
-            </span>
-          ))}
+          {/* The head studio line is the exact NAP string from the Google Business Profile */}
+          <span>
+            {NAP_PARTS.name},{' '}
+            <a href={STUDIOS[0].mapsUrl} {...EXTERNAL}>{NAP_PARTS.address}<span className="sr-only"> (opens in Google Maps)</span></a>
+            {' · '}<a href={NAP_PARTS.tel}>{NAP_PARTS.phone}</a>
+          </span>
+          <span>
+            <span className="footer-locations-sep" aria-hidden="true"> · </span>
+            <a href={STUDIOS[1].mapsUrl} {...EXTERNAL}>{STUDIOS[1].city}<span className="sr-only"> (opens in Google Maps)</span></a> · {STUDIOS[1].shortAddress}
+          </span>
         </p>
         <span>© 2026 {SITE.name} · Founded by {SITE.founder}</span>
         <span className="center">{SITE.positioning}</span>

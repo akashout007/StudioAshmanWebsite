@@ -3,20 +3,20 @@
 import Link from 'next/link'
 import { EMAIL, SITE } from '@/lib/site'
 import { pageMeta } from '@/lib/seo'
+import JsonLd from '@/components/JsonLd'
+import { PAGES } from '@/content/pages'
+import { breadcrumbLd } from '@/lib/schema'
 
-export const metadata = pageMeta({
-  title: 'Privacy | Ashman Studio',
-  description: 'What Ashman Studio collects through its contact form, why, who handles it, and how to ask for your details to be corrected or deleted.',
-  path: '/privacy',
-})
+export const metadata = pageMeta(PAGES.privacy)
 
-const LAST_UPDATED = '18 November 2026'
+const LAST_UPDATED = '11 December 2026'
 
 export default function PrivacyPage() {
   const email = <a href={`mailto:${EMAIL.work}`}>{EMAIL.work}</a>
 
   return (
     <div className="page-hero-wrap legal">
+      <JsonLd nodes={[breadcrumbLd([{ name: 'Privacy', path: '/privacy' }])]} />
       <div className="ash-wrap legal-body">
         <h1>Privacy</h1>
         <p>
@@ -34,7 +34,7 @@ export default function PrivacyPage() {
         <p>
           When you send a message through our <Link href="/contact">contact form</Link>, we receive what
           you type in: your name, email address and phone or WhatsApp number, the service you&apos;re
-          interested in and your message, and, if you add them, your company, city and timeline.
+          interested in and your message, and, if you add them, your company, city, timeline and how you found us.
         </p>
 
         <h2>Why we collect it</h2>

@@ -3,6 +3,7 @@
 
 import { Resend } from "resend";
 import { randomUUID } from "crypto";
+import { FOUND_VIA } from "@/lib/site";
 
 const TO = "work@studioashman.com";
 const FROM_NOTIFY = "Ashman Studio Website <work@studioashman.com>";
@@ -56,6 +57,9 @@ export async function POST(req: Request) {
   const SOURCES: Record<string, string> = { "play-sign": "Play: Make your sign" };
   const source = typeof body.source === "string" && Object.prototype.hasOwnProperty.call(SOURCES, body.source) ? SOURCES[body.source] : "";
 
+  // "How did you find us?", from the form's fixed list only
+  const foundVia = (FOUND_VIA as readonly string[]).find((o) => o === body.foundVia) ?? "";
+
   if (!name || !message || !isEmail(rawEmail)) {
     return Response.json({ ok: false, error: "Please add your name, a valid email and a message." }, { status: 400 });
   }
@@ -65,8 +69,11 @@ export async function POST(req: Request) {
     return Response.json({ ok: false, error: "Couldn't send right now. Please email work@studioashman.com." }, { status: 503 });
   }
 
-  // The notify template has no slots for service, city or timeline, so they lead the message.
-  const details = [service && `Service: ${service}`, city && `City: ${city}`, timeline && `Timeline: ${timeline}`, source && `Source: ${source}`]
+  // The notify template has no slots for service, city, timeline or lead source, so they lead the message.
+  const details = [
+    service && `Service: ${service}`, city && `City: ${city}`, timeline && `Timeline: ${timeline}`,
+    foundVia && `Found us via: ${escape(foundVia)}`, source && `Source: ${source}`,
+  ]
     .filter(Boolean)
     .join("\n");
   const notifyMessage = details ? `${details}\n\n${message}` : message;

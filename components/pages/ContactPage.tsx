@@ -1,5 +1,5 @@
 import ContactForm from '@/components/ContactForm'
-import { CTA, EMAIL, EXTERNAL, LINKS, STUDIOS } from '@/lib/site'
+import { CTA, EMAIL, EXTERNAL, LINKS, NAP_PARTS, STUDIOS } from '@/lib/site'
 
 export default function ContactPage() {
   return (
@@ -27,7 +27,9 @@ export default function ContactPage() {
             <div key={s.key}>
               <h2 className="contact-info-label">{s.city} · {s.role}</h2>
               <address className="contact-info-val">
-                {s.addressLines.map((l) => <span key={l}>{l}<br /></span>)}
+                {s.key === 'new-delhi'
+                  ? <>{NAP_PARTS.name},<br />{NAP_PARTS.address}</>
+                  : s.addressLines.map((l) => <span key={l}>{l}<br /></span>)}
               </address>
               <div className="contact-info-val contact-info-actions">
                 <a href={s.tel}>{s.phone}</a>
