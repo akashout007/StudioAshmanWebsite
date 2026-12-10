@@ -107,7 +107,7 @@ export const SERVICE_PAGES: Landing[] = [
     path: '/services/brand-identity',
     title: 'Brand Identity Design Agency in Delhi | Ashman Studio',
     description:
-      'Brand identity design agency in New Delhi building brands from scratch: strategy, name, logo and story. Working with founders in Noida, Gurgaon and NCR.',
+      'Brand identity design agency in New Delhi building brands from scratch: strategy, name, logo and story. For founders in Noida, Gurgaon and across NCR.',
     label: 'Brand Identity',
     h1: '*Brand identity* design agency in Delhi',
     lede:
