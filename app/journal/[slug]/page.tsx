@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 import { ARTICLES, JOURNAL_TITLE_SUFFIX, getArticle } from '@/content/journal'
+import { hindiVersionOf } from '@/content/journal/hindi'
 import ArticlePage from '@/components/pages/ArticlePage'
 import { pageMeta, withBrand } from '@/lib/seo'
 
@@ -17,6 +18,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const article = getArticle((await params).slug)
   if (!article) return {}
+  const hindi = hindiVersionOf(article.slug)
   return pageMeta({
     title: withBrand(article.seoTitle ?? article.title, JOURNAL_TITLE_SUFFIX),
     description: article.description,
@@ -27,6 +29,8 @@ export async function generateMetadata({ params }: Props) {
     published: article.published,
     modified: article.updated,
     noindex: article.draft,
+    // hi-IN joins hreflang only once the Hindi version has been reviewed and published
+    hindiPath: hindi && !hindi.draft ? hindi.path : undefined,
   })
 }
 
