@@ -5,7 +5,8 @@ import {
   PROJECTS, STATUS_LABEL, filled, getAdjacentProjects, getProject, projectTitle,
   type Project, type ProjectImage, type StorySection,
 } from '@/data/projects'
-import { CTA, EXTERNAL, LINKS, serviceBySlug, type ServiceSlug } from '@/lib/site'
+import type { ReactNode } from 'react'
+import { CTA, EXTERNAL, LINKS, sectorBySlug, serviceBySlug, type ServiceSlug } from '@/lib/site'
 import ProjectHero from '@/components/project/ProjectHero'
 import { pageMeta, withBrand } from '@/lib/seo'
 import JsonLd from '@/components/JsonLd'
@@ -77,6 +78,9 @@ export default async function ProjectPage({ params }: Props) {
   const services = project.services.map((s) => serviceBySlug(s)?.name).filter(Boolean)
   const hook = hookOf(project)
 
+  // Services and sector link to their pages, so every story leads to what we do and who it's for
+  const servicePages = project.services.map(serviceBySlug).filter((s) => !!s)
+  const sectorPage = project.sectors.map(sectorBySlug).find((s) => s?.page)
   const meta = ([
     ['Client', project.client],
     ['Sector', project.sector],
@@ -84,7 +88,19 @@ export default async function ProjectPage({ params }: Props) {
     ['Year', project.year],
     ['Status', STATUS_LABEL[project.status]],
     ['Services', services.join(', ')],
-  ] as [string, string | undefined][]).filter((row): row is [string, string] => filled(row[1]))
+  ] as [string, string | undefined][])
+    .filter((row): row is [string, string] => filled(row[1]))
+    .map(([k, v]): [string, ReactNode] => {
+      if (k === 'Services') {
+        return [k, servicePages.map((s, i) => (
+          <span key={s.slug}>{i > 0 && ', '}<Link href={s.page}>{s.name}</Link></span>
+        ))]
+      }
+      if (k === 'Sector' && sectorPage?.page) {
+        return [k, <Link href={sectorPage.page}>{v}</Link>]
+      }
+      return [k, v]
+    })
 
   return (
     <div className="proj-detail proj-entrance">

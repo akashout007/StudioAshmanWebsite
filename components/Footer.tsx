@@ -20,8 +20,9 @@ export default function Footer() {
             <h2 className="footer-col-title">What we do</h2>
             <ul className="footer-links">
               {SERVICES.map((s) => (
-                <li key={s.slug}><Link href={`/work?service=${s.slug}`}>{s.name}</Link></li>
+                <li key={s.slug}><Link href={s.page}>{s.name}</Link></li>
               ))}
+              <li><Link href="/delhi-ncr">Delhi NCR</Link></li>
             </ul>
           </div>
 

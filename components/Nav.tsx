@@ -82,7 +82,7 @@ export default function Nav() {
             <ul>
               {SERVICES.map((s) => (
                 <li key={s.slug}>
-                  <Link href={`/work?service=${s.slug}`} onClick={closeMobile}>
+                  <Link href={s.page} onClick={closeMobile}>
                     <span className="mobile-service-name">{s.name}</span>
                     <span className="mobile-service-line">{s.line}</span>
                   </Link>
@@ -126,7 +126,7 @@ export default function Nav() {
             <ul className="mega-services">
               {SERVICES.map((s, i) => (
                 <li key={s.slug}>
-                  <Link href={`/work?service=${s.slug}`} onClick={() => setMenuOpen(false)}>
+                  <Link href={s.page} onClick={() => setMenuOpen(false)}>
                     <span className="mega-num" aria-hidden="true">0{i + 1}</span>
                     <span className="mega-name">{s.name}</span>
                     <span className="mega-line">{s.line}</span>

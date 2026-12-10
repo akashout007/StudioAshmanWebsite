@@ -21,13 +21,13 @@ export function Services({ id, headingLevel = 'h2' }: { id?: string; headingLeve
         <ol className="disc-row">
           {SERVICES.map((s, i) => (
             <li key={s.slug}>
-              <Link href={`/work?service=${s.slug}`} className="disc-item">
+              <Link href={s.page} className="disc-item">
                 <span className="disc-head">
                   <span className="disc-num" aria-hidden="true">0{i + 1}</span>
                   <h3 className="disc-name">{s.name}</h3>
                 </span>
                 <p className="disc-line">{s.line}</p>
-                <span className="disc-more">View work <span aria-hidden="true">→</span></span>
+                <span className="disc-more">More on {s.short.toLowerCase()} <span aria-hidden="true">→</span></span>
               </Link>
             </li>
           ))}
@@ -69,7 +69,7 @@ const STEPS = [
 
 export function HowWeWork() {
   return (
-    <section className="ash-section">
+    <section className="ash-section" id="how-we-work">
       <div className="ash-wrap">
         <div className="section-head">
           <div className="left">
