@@ -15,7 +15,10 @@ const BASE = process.env.BASE_URL ?? 'http://localhost:3000'
 const CHROME = process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 const PORT = 9555
 const WIDTHS = [375, 768, 1024, 1440]
-const PAGES = ['/', '/work', '/studio', '/contact', '/privacy', '/work/regency-hospital']
+const PAGES = [
+  '/', '/work', '/studio', '/contact', '/privacy', '/work/regency-hospital',
+  '/services/wayfinding-signage', '/sectors/hospitals', '/delhi-ncr', '/faq', '/journal', '/journal/what-is-wayfinding',
+]
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 const chrome = spawn(CHROME, ['--headless=new', '--hide-scrollbars', `--remote-debugging-port=${PORT}`, `--user-data-dir=/tmp/ashman-layout-${process.pid}`, 'about:blank'], { stdio: 'ignore' })
