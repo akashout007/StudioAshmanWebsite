@@ -31,6 +31,7 @@ export default function Footer() {
             <ul className="footer-links">
               <li><Link href="/studio">About</Link></li>
               <li><Link href="/work">Brand stories</Link></li>
+              <li><Link href="/faq">FAQ</Link></li>
               <li><Link href="/contact">Contact</Link></li>
             </ul>
           </div>
