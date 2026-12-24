@@ -386,7 +386,6 @@ const STORIES: Project[] = [
       { src: '/projects/central-square/central-square-site-entry-gate-map-north-delhi.jpg', alt: 'Site entry sign — gate map panel mocked up beside the entrance gate', type: 'process', section: 'spatial' },
       { src: '/projects/central-square/central-square-primary-direction-pylon-north-delhi.jpg', alt: 'Primary direction pylon — 12-foot pylons in teal and in each plaza colour', type: 'process', section: 'spatial' },
       { src: '/projects/central-square/central-square-secondary-direction-pylon-north-delhi.jpg', alt: 'Secondary direction pylon — 6-foot pylon for decision points inside the site', type: 'process', section: 'spatial' },
-      { src: '/projects/central-square/central-square-internal-floor-signs-north-delhi.jpg', alt: 'Internal signs, work in progress — floor directories, lift lobby plates and floor numbers', type: 'process', section: 'spatial' },
     ],
     featured: false,
   },
