@@ -378,7 +378,6 @@ const STORIES: Project[] = [
       { src: '/projects/central-square/central-square-parking-level-colours-north-delhi.jpg', alt: 'Parking colour strategy — a colour for each basement level across signs and markers', type: 'process', section: 'spatial' },
       { src: '/projects/central-square/central-square-signage-typography-north-delhi.jpg', alt: 'Typography — Noto Sans primary and Hiragino Kaku Gothic ProN secondary', type: 'process', section: 'identity' },
       { src: '/projects/central-square/central-square-arrows-and-icons-north-delhi.jpg', alt: 'Arrows and icons — a master arrow in 45-degree steps and a matching icon family', type: 'process', section: 'identity' },
-      { src: '/projects/central-square/central-square-information-hierarchy-north-delhi.jpg', alt: 'Information hierarchy — from city to plaza to tenants, parking and back of house', type: 'process', section: 'spatial' },
       { src: '/projects/central-square/central-square-vehicle-user-journey-north-delhi.jpg', alt: 'User journey — vehicle entries, drop-offs and parking routes across plazas P1, P2 and P3', type: 'process', section: 'spatial' },
       { src: '/projects/central-square/central-square-city-level-sightlines-north-delhi.jpg', alt: 'City-level identification — sightlines from Rani Jhansi Flyover, Gaushala Road and Pratap Nagar Metro', type: 'process', section: 'spatial' },
       { src: '/projects/central-square/central-square-facade-sign-locations-north-delhi.jpg', alt: 'Facade sign locations on the south and west faces', type: 'process', section: 'spatial' },
